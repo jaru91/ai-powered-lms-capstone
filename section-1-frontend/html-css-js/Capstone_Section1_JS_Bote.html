@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>LMS JavaScript Validation</title>
+
+    <!-- Bootstrap CSS CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f8f9fa;
+      }
+
+      .page-header {
+        background: linear-gradient(135deg, #0d6efd, #084298);
+        color: white;
+        padding: 60px 20px;
+        text-align: center;
+      }
+
+      .form-card {
+        max-width: 650px;
+        margin: 40px auto;
+        background-color: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .message-box {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 8px;
+        display: none;
+      }
+
+      .success {
+        background-color: #d1e7dd;
+        color: #0f5132;
+        border: 1px solid #badbcc;
+      }
+
+      .error {
+        background-color: #f8d7da;
+        color: #842029;
+        border: 1px solid #f5c2c7;
+      }
+
+      .preview-box {
+        background-color: #e9f2ff;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="page-header">
+      <h1>LMS Registration Form</h1>
+      <p>JavaScript validation and live input handling demo</p>
+    </header>
+
+    <!-- Main Form Section -->
+    <main class="container">
+      <div class="form-card">
+        <h2 class="mb-4">Register for a Course</h2>
+
+        <form id="registrationForm">
+          <!-- Name Input -->
+          <div class="mb-3">
+            <label for="studentName" class="form-label">Student Name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="studentName"
+              placeholder="Enter your name"
+            />
+          </div>
+
+          <!-- Email Input -->
+          <div class="mb-3">
+            <label for="studentEmail" class="form-label">Email Address</label>
+            <input
+              type="text"
+              class="form-control"
+              id="studentEmail"
+              placeholder="example@email.com"
+            />
+          </div>
+
+          <!-- Course Selection -->
+          <div class="mb-3">
+            <label for="courseSelect" class="form-label">Select Course</label>
+            <select class="form-select" id="courseSelect">
+              <option value="">Choose a course</option>
+              <option value="Web Development Basics">
+                Web Development Basics
+              </option>
+              <option value="AI for Full Stack Projects">
+                AI for Full Stack Projects
+              </option>
+              <option value="Database Fundamentals">
+                Database Fundamentals
+              </option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+
+        <!-- DOM update message appears here -->
+        <div id="formMessage" class="message-box"></div>
+
+        <!-- Live input preview -->
+        <div class="preview-box">
+          <h5>Live Preview</h5>
+          <p>Name: <span id="namePreview">Waiting for input...</span></p>
+          <p>Email: <span id="emailPreview">Waiting for input...</span></p>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // Get form elements from the HTML page
+      const registrationForm = document.getElementById('registrationForm');
+      const studentName = document.getElementById('studentName');
+      const studentEmail = document.getElementById('studentEmail');
+      const courseSelect = document.getElementById('courseSelect');
+      const formMessage = document.getElementById('formMessage');
+
+      // Get live preview elements
+      const namePreview = document.getElementById('namePreview');
+      const emailPreview = document.getElementById('emailPreview');
+
+      // Input event handling: update the page while user types
+      studentName.addEventListener('input', function () {
+        if (studentName.value.trim() === '') {
+          namePreview.textContent = 'Waiting for input...';
+        } else {
+          namePreview.textContent = studentName.value;
+        }
+      });
+
+      studentEmail.addEventListener('input', function () {
+        if (studentEmail.value.trim() === '') {
+          emailPreview.textContent = 'Waiting for input...';
+        } else {
+          emailPreview.textContent = studentEmail.value;
+        }
+      });
+
+      // Submit event handling
+      registrationForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const nameValue = studentName.value.trim();
+        const emailValue = studentEmail.value.trim();
+        const courseValue = courseSelect.value;
+
+        // Basic validation
+        if (nameValue === '') {
+          showMessage('Please enter your name.', 'error');
+          return;
+        }
+
+        if (emailValue === '') {
+          showMessage('Please enter your email address.', 'error');
+          return;
+        }
+
+        // Rubric requirement: check if email contains @
+        if (!emailValue.includes('@')) {
+          showMessage("Invalid email. Email must contain '@'.", 'error');
+          return;
+        }
+
+        if (courseValue === '') {
+          showMessage('Please select a course.', 'error');
+          return;
+        }
+
+        showMessage(
+          'Registration successful! ' +
+            nameValue +
+            ' has registered for ' +
+            courseValue +
+            '.',
+          'success',
+        );
+
+        registrationForm.reset();
+        namePreview.textContent = 'Waiting for input...';
+        emailPreview.textContent = 'Waiting for input...';
+      });
+
+      // Function to update the DOM message
+      function showMessage(message, type) {
+        formMessage.textContent = message;
+        formMessage.style.display = 'block';
+
+        if (type === 'success') {
+          formMessage.className = 'message-box success';
+        } else {
+          formMessage.className = 'message-box error';
+        }
+      }
+    </script>
+
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
