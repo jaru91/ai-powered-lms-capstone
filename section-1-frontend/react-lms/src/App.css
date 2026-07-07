@@ -1,0 +1,138 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f8f9fa;
+  color: #222;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.hero {
+  background: linear-gradient(135deg, #0d6efd, #084298);
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  margin-bottom: 15px;
+}
+
+.hero p {
+  max-width: 750px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.card-section {
+  background-color: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+.card-section h2 {
+  color: #0d6efd;
+  margin-bottom: 10px;
+}
+
+input {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px;
+  margin-top: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.password-message {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.neutral {
+  background-color: #e9ecef;
+  color: #333;
+}
+
+.strong {
+  background-color: #d1e7dd;
+  color: #0f5132;
+}
+
+.weak {
+  background-color: #f8d7da;
+  color: #842029;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.course-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  background-color: #ffffff;
+}
+
+.course-card h3 {
+  margin-top: 0;
+  color: #084298;
+}
+
+.course-card span {
+  display: inline-block;
+  background-color: #e9f2ff;
+  color: #0d6efd;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+.course-card button {
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.course-card button:hover {
+  background-color: #084298;
+}
+
+.selected-message {
+  background-color: #d1e7dd;
+  padding: 15px;
+  border-radius: 8px;
+  color: #0f5132;
+}
+
+.empty-message {
+  background-color: #fff3cd;
+  padding: 15px;
+  border-radius: 8px;
+  color: #664d03;
+}
+
+@media (max-width: 768px) {
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+}
