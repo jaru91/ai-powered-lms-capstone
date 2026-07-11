@@ -136,3 +136,10 @@ input {
     grid-template-columns: 1fr;
   }
 }
+
+.error-message {
+  background-color: #f8d7da;
+  padding: 15px;
+  border-radius: 8px;
+  color: #842029;
+}

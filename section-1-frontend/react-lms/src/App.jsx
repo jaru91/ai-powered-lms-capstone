@@ -1,36 +1,32 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 
 function App() {
   const [password, setPassword] = useState("");
   const [selectedCourse, setSelectedCourse] = useState("");
+  const [courses, setCourses] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [apiError, setApiError] = useState("");
 
-  const courses = [
-    {
-      id: 1,
-      title: "Web Development Basics",
-      category: "Frontend",
-      description: "Learn HTML, CSS, Bootstrap, and JavaScript."
-    },
-    {
-      id: 2,
-      title: "React Fundamentals",
-      category: "Frontend",
-      description: "Learn components, props, state, and events."
-    },
-    {
-      id: 3,
-      title: "Express API Development",
-      category: "Backend",
-      description: "Build simple REST APIs using Node.js and Express."
-    },
-    {
-      id: 4,
-      title: "AI Smart Search",
-      category: "AI Feature",
-      description: "Understand how AI can improve search in an LMS."
-    }
-  ];
+  useEffect(() => {
+    fetch("http://localhost:5000/api/courses")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch courses");
+        }
+
+        return response.json();
+      })
+      .then((result) => {
+        setCourses(result.data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error(error);
+        setApiError("Unable to load courses from the backend API.");
+        setLoading(false);
+      });
+  }, []);
 
   function checkPasswordStrength(passwordValue) {
     const hasMinimumLength = passwordValue.length >= 8;
@@ -61,10 +57,10 @@ function App() {
   return (
     <div className="app">
       <header className="hero">
-        <h1>AI-Powered LMS React Demo</h1>
+        <h1>AI-Powered LMS Full-Stack Demo</h1>
         <p>
-          This React section demonstrates state, list rendering, events, and
-          conditional rendering for the capstone project.
+          This React frontend now connects to the Express backend API and loads
+          course data dynamically.
         </p>
       </header>
 
@@ -89,25 +85,35 @@ function App() {
         </section>
 
         <section className="card-section">
-          <h2>Available Courses</h2>
+          <h2>Courses from Backend API</h2>
           <p>
-            This course list is rendered using the JavaScript map function in
-            React.
+            These courses are loaded from Express using the endpoint:
+            <br />
+            <code>GET http://localhost:5000/api/courses</code>
           </p>
 
-          <div className="course-grid">
-            {courses.map((course) => (
-              <div className="course-card" key={course.id}>
-                <h3>{course.title}</h3>
-                <span>{course.category}</span>
-                <p>{course.description}</p>
+          {loading && <p className="empty-message">Loading courses...</p>}
 
-                <button onClick={() => setSelectedCourse(course.title)}>
-                  Select Course
-                </button>
-              </div>
-            ))}
-          </div>
+          {apiError && <p className="error-message">{apiError}</p>}
+
+          {!loading && !apiError && (
+            <div className="course-grid">
+              {courses.map((course) => (
+                <div className="course-card" key={course.id}>
+                  <h3>{course.title}</h3>
+                  <span>{course.category}</span>
+                  <p>{course.description}</p>
+                  <p>
+                    <strong>Level:</strong> {course.level}
+                  </p>
+
+                  <button onClick={() => setSelectedCourse(course.title)}>
+                    Select Course
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
 
         <section className="card-section">
