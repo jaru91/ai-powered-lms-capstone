@@ -1,0 +1,8 @@
+| Screenshot | Filename                        | Description                |
+| ---------- | ------------------------------- | -------------------------- |
+| 1          | `01_show_database.png`          | Shows database was created |
+| 2          | `02_show_tables.png`            | Shows LMS tables           |
+| 3          | `03_users_table.png`            | Shows sample users         |
+| 4          | `04_courses_table.png`          | Shows sample courses       |
+| 5          | `05_join_students_courses.png`  | Shows JOIN query result    |
+| 6          | `06_update_progress_result.png` | Shows UPDATE query result  |
