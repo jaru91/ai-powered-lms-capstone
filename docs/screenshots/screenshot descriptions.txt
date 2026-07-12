@@ -6,3 +6,53 @@
 | 4          | `04_courses_table.png`          | Shows sample courses       |
 | 5          | `05_join_students_courses.png`  | Shows JOIN query result    |
 | 6          | `06_update_progress_result.png` | Shows UPDATE query result  |
+
+| No. | Filename                             | What It Shows                         |
+| --- | ------------------------------------ | ------------------------------------- |
+| 07  | `07_mongodb_server_running.png`      | Express API connected to MongoDB      |
+| 08  | `08_mongodb_post_course.png`         | POST request creates course           |
+| 09  | `09_mongodb_get_courses_browser.png` | Browser shows all courses             |
+| 10  | `10_mongodb_search_ai_browser.png`   | Search endpoint returns AI course     |
+| 11  | `11_mongodb_compass_collection.png`  | MongoDB Compass shows saved documents |
+
+
+Screenshot 01 — Database Created
+This screenshot shows that the ai_lms_db database was successfully created in MySQL.
+
+Screenshot 02 — LMS Tables Created
+This screenshot shows the LMS database tables: users, instructors, courses, and enrollments.
+
+Screenshot 03 — Users Table
+This screenshot shows sample student/user records inserted into the users table.
+
+Screenshot 04 — Courses Table
+This screenshot shows sample LMS course records inserted into the courses table.
+
+Screenshot 05 — JOIN Query: Students and Courses
+This screenshot shows a JOIN query combining users, courses, and enrollments to display students, enrolled courses, progress, and status.
+
+Screenshot 06 — UPDATE Query Result
+This screenshot shows the learner progress updated successfully using an SQL UPDATE query, with before-and-after results.
+
+Screenshot 07 shows the MongoDB Express API running on localhost:6001 and successfully connected to MongoDB.
+
+Screenshot 08 shows a POST request that creates a new LMS course document in MongoDB.
+
+Screenshot 09 shows the GET endpoint returning all course documents from MongoDB.
+
+Screenshot 10 shows the search endpoint returning courses related to the keyword “ai”.
+
+Screenshot 10 shows the search endpoint returning courses related to the keyword “ai”.
+
+Screenshot 11 shows the saved course documents inside MongoDB Compass.
+
+Screenshot 12 — Smart Search AI Result
+This screenshot shows the Smart Search API returning courses related to the keyword “ai”.
+
+Screenshot 13 — Smart Search React Result
+This screenshot shows the Smart Search API returning courses related to the keyword “react”.
+
+Screenshot 14 — Smart Search Backend Code
+This screenshot shows the Express backend route that checks course title, category, description, and keywords to return relevant search results.
+
+
